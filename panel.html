@@ -24,6 +24,17 @@
 <script>
   var APP_URL = 'https://script.google.com/macros/s/AKfycby7JHfAFbx-QfPpF6CHLWvUN7QNXbFRX3wig_K964kbycAx_OeugRxdEa0As6Zd7oa4LA/exec';
   document.getElementById('app').src = APP_URL + '?p=admin';
+  // Recordar el panel en este celular: iOS no deja que el recuadro de Google guarde nada,
+  // así que el permiso queda guardado acá, en facuoco.com, y se lo pasamos al panel cuando lo pide.
+  var TOK_KEY = 'facuoco_panel_tok';
+  var ORIGEN_APP = /^https:\/\/[a-z0-9-]+\.(googleusercontent\.com|script\.google\.com)$|^https:\/\/script\.google\.com$/;
+  window.addEventListener('message', function (e) {
+    if (!ORIGEN_APP.test(e.origin) || !e.data) return;
+    try {
+      if (e.data.facuoco === 'pedirTok') e.source.postMessage({ facuoco: 'tok', tok: localStorage.getItem(TOK_KEY) || '' }, e.origin);
+      else if (e.data.facuoco === 'guardarTok') { if (e.data.tok) localStorage.setItem(TOK_KEY, String(e.data.tok)); else localStorage.removeItem(TOK_KEY); }
+    } catch (err) { /* sin almacenamiento */ }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 
   // Pantalla siempre encendida mientras el panel está abierto (para cocinar siguiendo la hoja de ruta).
