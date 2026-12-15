@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Facuoco Bistró en Casa",
+  "short_name": "Facuoco",
+  "description": "Viandas caseras a domicilio. Pedí hasta el domingo al mediodía.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF1D6",
+  "theme_color": "#C41E24",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
