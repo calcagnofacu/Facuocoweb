@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facuoco Bistró en Casa</title>
+<meta name="description" content="Viandas caseras a domicilio. Pedí hasta el domingo al mediodía.">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Facuoco Bistró en Casa" allow="clipboard-write"></iframe>
+<script>
+  // Pegá acá la URL de tu implementación de Apps Script (la que termina en /exec)
+  var APP_URL = 'https://script.google.com/macros/s/AKfycby7JHfAFbx-QfPpF6CHLWvUN7QNXbFRX3wig_K964kbycAx_OeugRxdEa0As6Zd7oa4LA/exec';
+  // Pasa los parámetros: facuoco.com/?p=mis abre "mis pedidos", ?p=admin el panel
+  document.getElementById('app').src = APP_URL + window.location.search;
+</script>
+</body>
+</html>
